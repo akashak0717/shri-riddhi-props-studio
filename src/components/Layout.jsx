@@ -1,3 +1,4 @@
+
 import React, { useState } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import { AnimatePresence, motion } from "framer-motion"
@@ -12,13 +13,9 @@ import {
 
 import { studio, whatsappUrl } from "../config"
 
-
 export default function Layout({ children }) {
-
   const [open, setOpen] = useState(false)
-
   const location = useLocation()
-
 
   const nav = [
     {
@@ -39,34 +36,28 @@ export default function Layout({ children }) {
     }
   ]
 
+  // Hide footer on category and event gallery pages
+  const hideFooter =
+    location.pathname.startsWith("/portfolio/") ||
+    location.pathname.startsWith("/event/")
 
   return (
     <div className="site-shell">
 
-
-      {/* =========================================
-          NAVBAR
-      ========================================== */}
-
+      {/* NAVBAR */}
       <header className="navbar">
 
-
-        {/* =====================================
-            LOGO
-        ====================================== */}
-
+        {/* LOGO */}
         <Link
           to="/"
           className="brand"
           onClick={() => setOpen(false)}
         >
-
           <span className="brand-mark">
-            SR
+            SV
           </span>
 
           <span>
-
             <strong>
               Shri Riddhi
             </strong>
@@ -74,21 +65,12 @@ export default function Layout({ children }) {
             <small>
               Props Studio
             </small>
-
           </span>
-
         </Link>
 
-
-
-        {/* =====================================
-            DESKTOP NAVIGATION
-        ====================================== */}
-
+        {/* DESKTOP NAVIGATION */}
         <nav className="desktop-nav">
-
           {nav.map((item) => (
-
             <NavLink
               key={item.path}
               to={item.path}
@@ -96,26 +78,15 @@ export default function Layout({ children }) {
                 isActive ? "active" : ""
               }
             >
-
               {item.label}
-
             </NavLink>
-
           ))}
-
         </nav>
 
-
-
-        {/* =====================================
-            TOP RIGHT SOCIAL / CONTACT ICONS
-        ====================================== */}
-
+        {/* SOCIAL / CONTACT ICONS */}
         <div className="nav-actions">
 
-
           {/* INSTAGRAM */}
-
           <a
             className="top-social-icon"
             href={studio.instagramUrl}
@@ -124,15 +95,10 @@ export default function Layout({ children }) {
             aria-label="Instagram"
             title="Instagram"
           >
-
             <Instagram size={18} />
-
           </a>
 
-
-
           {/* WHATSAPP */}
-
           <a
             className="top-social-icon"
             href={whatsappUrl()}
@@ -141,15 +107,10 @@ export default function Layout({ children }) {
             aria-label="WhatsApp"
             title="WhatsApp"
           >
-
             <MessageCircle size={18} />
-
           </a>
 
-
-
           {/* LOCATION */}
-
           <a
             className="top-social-icon"
             href={studio.locationUrl}
@@ -158,15 +119,10 @@ export default function Layout({ children }) {
             aria-label="Studio Location"
             title="Studio Location"
           >
-
             <MapPin size={18} />
-
           </a>
 
-
-
-          {/* MOBILE MENU */}
-
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
             className="icon-btn mobile-menu-btn"
@@ -178,30 +134,19 @@ export default function Layout({ children }) {
             }
             aria-expanded={open}
           >
-
             {open ? (
               <X size={21} />
             ) : (
               <Menu size={21} />
             )}
-
           </button>
 
-
         </div>
-
       </header>
 
-
-
-      {/* =========================================
-          MOBILE MENU
-      ========================================== */}
-
+      {/* MOBILE MENU */}
       <AnimatePresence>
-
         {open && (
-
           <motion.div
             className="mobile-menu"
 
@@ -225,95 +170,65 @@ export default function Layout({ children }) {
             }}
           >
 
-
             {/* MOBILE NAVIGATION */}
-
             {nav.map((item) => (
-
               <NavLink
                 key={item.path}
                 to={item.path}
                 onClick={() => setOpen(false)}
               >
-
                 {item.label}
-
               </NavLink>
-
             ))}
 
-
-
             {/* INSTAGRAM */}
-
             <a
               href={studio.instagramUrl}
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
             >
-
               <span>
                 Instagram
               </span>
 
               <Instagram size={18} />
-
             </a>
 
-
-
             {/* WHATSAPP */}
-
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
             >
-
               <span>
                 WhatsApp
               </span>
 
               <MessageCircle size={18} />
-
             </a>
 
-
-
             {/* LOCATION */}
-
             <a
               href={studio.locationUrl}
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
             >
-
               <span>
                 Studio Location
               </span>
 
               <MapPin size={18} />
-
             </a>
 
-
           </motion.div>
-
         )}
-
       </AnimatePresence>
 
-
-
-      {/* =========================================
-          PAGE CONTENT
-      ========================================== */}
-
+      {/* PAGE CONTENT */}
       <AnimatePresence mode="wait">
-
         <motion.main
           key={location.pathname}
 
@@ -333,103 +248,86 @@ export default function Layout({ children }) {
             duration: 0.25
           }}
         >
-
           {children}
-
         </motion.main>
-
       </AnimatePresence>
 
+      {/* FOOTER */}
+      {!hideFooter && (
+        <footer className="footer">
 
+          <div className="footer-top">
 
-      {/* =========================================
-          FOOTER
-      ========================================== */}
+            {/* FOOTER BRAND */}
+            <div>
 
-      <footer className="footer">
+              <div className="brand footer-brand">
 
-        <div className="footer-top">
+                <span className="brand-mark">
+                  SR
+                </span>
 
+                <span>
+                  <strong>
+                    Shri Riddhi
+                  </strong>
 
-          {/* FOOTER BRAND */}
+                  <small>
+                    Props Studio
+                  </small>
+                </span>
 
-          <div>
+              </div>
 
-            <div className="brand footer-brand">
-
-              <span className="brand-mark">
-                SR
-              </span>
-
-              <span>
-
-                <strong>
-                  Shri Riddhi
-                </strong>
-
-                <small>
-                  Props Studio
-                </small>
-
-              </span>
+              <p>
+                Photography and films for the
+                moments you never want to forget.
+              </p>
 
             </div>
 
+            {/* FOOTER LINKS */}
+            <div className="footer-links">
 
-            <p>
-              Photography and films for the
-              moments you never want to forget.
-            </p>
+              <Link to="/portfolio">
+                Portfolio
+              </Link>
 
-          </div>
+              <Link to="/about">
+                About
+              </Link>
 
+              <Link to="/contact">
+                Contact
+              </Link>
 
+              <a
+                href={studio.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instagram
+              </a>
 
-          {/* FOOTER LINKS */}
-
-          <div className="footer-links">
-
-            <Link to="/portfolio">
-              Portfolio
-            </Link>
-
-            <Link to="/about">
-              About
-            </Link>
-
-            <Link to="/contact">
-              Contact
-            </Link>
-
-            <a
-              href={studio.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Instagram
-            </a>
+            </div>
 
           </div>
 
-        </div>
+          {/* FOOTER BOTTOM */}
+          <div className="footer-bottom">
 
+            <span>
+              © {new Date().getFullYear()} Shri Vriddi Films
+            </span>
 
+            <span>
+              {studio.location}
+            </span>
 
-        {/* FOOTER BOTTOM */}
+          </div>
 
-        <div className="footer-bottom">
-
-          <span>
-            © {new Date().getFullYear()} Shri Riddhi Prop's Studio
-          </span>
-
-          <span>
-            {studio.location}
-          </span>
-
-        </div>
-
-      </footer>
+        </footer>
+      )}
 
     </div>
   )

@@ -4887,3 +4887,28 @@ video {
   user-select: none !important;
   -webkit-user-drag: none !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.category-gallery-section {
+  padding-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .category-gallery-section {
+    padding-top: 20px;
+  }
+}

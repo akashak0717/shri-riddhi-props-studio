@@ -351,14 +351,14 @@ function Home() {
           01 — WHAT WE CAPTURE
         </span>
 
-        <p>
+        {/* <p>
 
           From intimate portraits to
           full-scale celebrations, every
           gallery is built around the people
           and emotions that make your story unique.
 
-        </p>
+        </p> */}
 
       </section>
 
@@ -446,7 +446,7 @@ function Home() {
 
       {/* STATEMENT */}
 
-      <section className="statement">
+      {/* <section className="statement">
 
         <div className="statement-shape" />
 
@@ -476,7 +476,7 @@ function Home() {
 
         </p>
 
-      </section>
+      </section> */}
 
 
       {/* CTA */}
@@ -642,115 +642,46 @@ function Portfolio() {
    CATEGORY PAGE
 ===================================================== */
 
+
 function CategoryPage() {
+  const { slug } = useParams()
+  const { data: events } = useEvents()
 
-  const { slug } =
-    useParams()
-
-  const { data: events } =
-    useEvents()
-
-
-  const filteredEvents =
-    events.filter(
-      (event) =>
-        event.categories?.slug === slug
-    )
-
-
-  const category =
-    demoCategories.find(
-      (item) =>
-        item.slug === slug
-    )
-
-
-  const categoryName =
-    category?.name ||
-    slug?.replaceAll("-", " ")
-
+  const filteredEvents = events.filter(
+    (event) => event.categories?.slug === slug
+  )
 
   return (
     <Layout>
-
-      <section className="page-hero category-page-hero">
-
-        <span className="eyebrow">
-
-          PORTFOLIO /
-          {" "}
-          {categoryName?.toUpperCase()}
-
-        </span>
-
-
-        <h1>
-
-          {categoryName}
-
-          <br />
-
-          <em>
-            stories.
-          </em>
-
-        </h1>
-
-
-        <p>
-
-          {category?.description ||
-            "A collection of photographs and films from Shri Riddhi Props Studio."}
-
-        </p>
-
-      </section>
-
-
-      <section className="section">
-
+      <section className="section category-gallery-section">
         {filteredEvents.length > 0 ? (
-
           <div className="event-grid">
-
-            {filteredEvents.map(
-              (event, index) => (
-
-                <EventCard
-                  key={event.id}
-                  event={event}
-                  index={index}
-                />
-
-              )
-            )}
-
+            {filteredEvents.map((event, index) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                index={index}
+              />
+            ))}
           </div>
-
         ) : (
-
           <div className="empty-work">
-
-            <MediaPlaceholder
-              label="Gallery coming soon"
-            />
-
+            <MediaPlaceholder label="Gallery coming soon" />
             <p>
-
-              This category is ready
-              for your next collection.
-
+              This category is ready for your next collection.
             </p>
-
           </div>
-
         )}
-
       </section>
-
     </Layout>
   )
 }
+
+
+
+/* =====================================================
+   EVENT PAGE
+===================================================== */
 
 
 /* =====================================================
@@ -758,7 +689,6 @@ function CategoryPage() {
 ===================================================== */
 
 function EventPage() {
-
   const { slug } = useParams()
 
   const {
@@ -766,13 +696,6 @@ function EventPage() {
     media,
     loading
   } = useEvent(slug)
-
-  /*
-    Gallery order:
-    - Horizontal media is always shown first.
-    - Vertical media starts in a separate section.
-    - Clicking any media opens the full-screen gallery viewer.
-  */
 
   const [mediaOrientation, setMediaOrientation] =
     React.useState({})
@@ -783,13 +706,12 @@ function EventPage() {
   const [selectedMediaIndex, setSelectedMediaIndex] =
     React.useState(null)
 
+  /* DETECT IMAGE ORIENTATION */
 
   React.useEffect(() => {
-
     let cancelled = false
 
     async function detectOrientations() {
-
       if (!media || media.length === 0) {
         setMediaOrientation({})
         setOrientationReady(true)
@@ -804,16 +726,12 @@ function EventPage() {
         media.map(
           (item) =>
             new Promise((resolve) => {
-
               if (item.type === "video") {
-
-                const video =
-                  document.createElement("video")
+                const video = document.createElement("video")
 
                 video.preload = "metadata"
 
                 video.onloadedmetadata = () => {
-
                   detected[item.id] =
                     video.videoWidth >= video.videoHeight
                       ? "horizontal"
@@ -828,14 +746,12 @@ function EventPage() {
                 }
 
                 video.src = item.file_url
-
                 return
               }
 
               const image = new Image()
 
               image.onload = () => {
-
                 detected[item.id] =
                   image.naturalWidth >= image.naturalHeight
                     ? "horizontal"
@@ -865,22 +781,21 @@ function EventPage() {
     return () => {
       cancelled = true
     }
-
   }, [media])
 
+  /* SEPARATE HORIZONTAL AND VERTICAL MEDIA */
 
-  const horizontalMedia =
-    media.filter(
-      (item) =>
-        mediaOrientation[item.id] !== "vertical"
-    )
+  const horizontalMedia = media.filter(
+    (item) =>
+      mediaOrientation[item.id] !== "vertical"
+  )
 
-  const verticalMedia =
-    media.filter(
-      (item) =>
-        mediaOrientation[item.id] === "vertical"
-    )
+  const verticalMedia = media.filter(
+    (item) =>
+      mediaOrientation[item.id] === "vertical"
+  )
 
+  /* OPEN IMAGE VIEWER */
 
   function openViewer(item) {
     const index = media.findIndex(
@@ -892,11 +807,9 @@ function EventPage() {
     }
   }
 
-
   function closeViewer() {
     setSelectedMediaIndex(null)
   }
-
 
   function showPrevious() {
     if (selectedMediaIndex === null || media.length === 0) return
@@ -906,7 +819,6 @@ function EventPage() {
     )
   }
 
-
   function showNext() {
     if (selectedMediaIndex === null || media.length === 0) return
 
@@ -915,9 +827,9 @@ function EventPage() {
     )
   }
 
+  /* KEYBOARD NAVIGATION */
 
   React.useEffect(() => {
-
     if (selectedMediaIndex === null) return
 
     function handleKeyDown(event) {
@@ -935,14 +847,12 @@ function EventPage() {
       document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = previousOverflow
     }
-
   }, [selectedMediaIndex, media.length])
 
+  /* RENDER GALLERY ITEM */
 
   function renderGalleryItem(item) {
-
     return (
-
       <motion.div
         key={item.id}
         className="gallery-item"
@@ -973,9 +883,7 @@ function EventPage() {
         onContextMenu={(event) => event.preventDefault()}
         aria-label="Open image in gallery viewer"
       >
-
         {item.type === "video" ? (
-
           <video
             src={item.file_url}
             playsInline
@@ -984,9 +892,7 @@ function EventPage() {
             draggable="false"
             onContextMenu={(event) => event.preventDefault()}
           />
-
         ) : (
-
           <div
             className="protected-gallery-image"
             role="img"
@@ -995,91 +901,45 @@ function EventPage() {
               event?.title ||
               "Shri Riddhi Props Studio"
             }
-            style={{ backgroundImage: `url("${item.file_url}")` }}
+            style={{
+              backgroundImage: `url("${item.file_url}")`
+            }}
             onContextMenu={(event) => event.preventDefault()}
           />
-
         )}
-
       </motion.div>
     )
   }
 
+  /* LOADING */
 
   if (loading) {
-
     return (
       <Layout>
-
         <div className="loading-page">
           Loading gallery…
         </div>
-
       </Layout>
     )
   }
-
 
   const selectedMedia =
     selectedMediaIndex !== null
       ? media[selectedMediaIndex]
       : null
 
+  /* GALLERY PAGE - NO HEADING OR HERO */
 
   return (
     <Layout>
 
-      <section className="event-hero">
-
-        <div>
-
-          <span className="eyebrow">
-            {event?.categories?.name ||
-              "EVENT GALLERY"}
-          </span>
-
-          <h1>
-            {event?.title ||
-              "Gallery not found"}
-            <br />
-            <em>
-              in frames.
-            </em>
-          </h1>
-
-          <p>
-            {event?.description ||
-              "A collection by Shri Riddhi Props Studio."}
-          </p>
-
-        </div>
-
-        {event?.cover_image ? (
-          <div
-            className="event-cover-protected"
-            role="img"
-            aria-label={event.title || "Event cover"}
-            style={{
-              backgroundImage: `url("${event.cover_image}")`
-            }}
-            onContextMenu={(event) => event.preventDefault()}
-          />
-        ) : (
-          <MediaPlaceholder
-            label="Event cover"
-          />
-        )}
-
-      </section>
-
+      {/* PHOTOS AND VIDEOS DIRECTLY BELOW NAVBAR */}
 
       {media.length > 0 ? (
-
         <section className="gallery-groups">
 
           {orientationReady &&
             horizontalMedia.length > 0 && (
-
               <div className="gallery-grid gallery-horizontal-grid">
                 {horizontalMedia.map(renderGalleryItem)}
               </div>
@@ -1087,37 +947,28 @@ function EventPage() {
 
           {orientationReady &&
             verticalMedia.length > 0 && (
-
               <div className="gallery-grid gallery-vertical-grid">
                 {verticalMedia.map(renderGalleryItem)}
               </div>
             )}
 
         </section>
-
       ) : (
-
         <section className="gallery-grid">
-
           <div className="empty-work gallery-empty">
-
             <MediaPlaceholder
               label="Photos and videos will appear here"
             />
-
             <p>
-              Upload media for this event
-              from the admin dashboard.
+              Upload media for this event from the admin dashboard.
             </p>
-
           </div>
-
         </section>
       )}
 
+      {/* FULL-SCREEN GALLERY VIEWER */}
 
       {selectedMedia && (
-
         <div
           className="gallery-lightbox"
           style={{ WebkitTouchCallout: "none" }}
@@ -1153,7 +1004,6 @@ function EventPage() {
             className="gallery-lightbox-content"
             onClick={(event) => event.stopPropagation()}
           >
-
             {selectedMedia.type === "video" ? (
               <video
                 src={selectedMedia.file_url}
@@ -1175,11 +1025,12 @@ function EventPage() {
                   event?.title ||
                   "Shri Riddhi Props Studio"
                 }
-                style={{ backgroundImage: `url("${selectedMedia.file_url}")` }}
+                style={{
+                  backgroundImage: `url("${selectedMedia.file_url}")`
+                }}
                 onContextMenu={(event) => event.preventDefault()}
               />
             )}
-
           </div>
 
           <button
@@ -1204,6 +1055,7 @@ function EventPage() {
     </Layout>
   )
 }
+
 
 
 /* =====================================================

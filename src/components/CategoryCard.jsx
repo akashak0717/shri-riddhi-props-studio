@@ -21,7 +21,7 @@ export default function CategoryCard({ category, index=0 }) {
           <span>0{index+1}</span>
           <div>
             <h3>{category.name}</h3>
-            <p>{category.description || "Stories captured with intention."}</p>
+            {/* <p>{category.description || "Stories captured with intention."}</p> */}
           </div>
           <ArrowUpRight/>
         </div>
