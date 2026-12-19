@@ -183,7 +183,7 @@ function Home() {
           </motion.div>
 
 
-          <motion.h1
+          <motion.h2
             initial={{
               opacity: 0,
               y: 30
@@ -205,7 +205,7 @@ function Home() {
               Beautifully remembered.
             </em>
 
-          </motion.h1>
+          </motion.h2>
 
 
           <motion.p
@@ -223,10 +223,7 @@ function Home() {
             }}
           >
 
-            Wedding, pre-wedding, maternity,
-            kids, portraits and events —
-            captured with colour, emotion
-            and a cinematic eye.
+            Wedding · Pre-wedding · Maternity · Kids · Portraits & Events
 
           </motion.p>
 
