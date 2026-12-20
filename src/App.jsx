@@ -216,7 +216,7 @@ function Home() {
               delay: 0.18
             }}
           >
-            Wedding · Pre-wedding · Maternity · Kids · Portraits & Events
+            Maternity · Kids · Portraits · Indore Events
           </motion.p>
 
           <motion.div
@@ -409,7 +409,7 @@ function Home() {
 
       {/* CTA */}
 
-      <section className="cta-section">
+      {/* <section className="cta-section">
 
         <div>
 
@@ -431,7 +431,7 @@ function Home() {
           Start an enquiry
         </Button>
 
-      </section>
+      </section> */}
 
     </Layout>
   )
@@ -1680,7 +1680,6 @@ function Contact() {
             <Sparkles size={17} />
 
             <span>
-              Wedding · Pre-Wedding ·
               Maternity · Kids · Portraits · Events
             </span>
 

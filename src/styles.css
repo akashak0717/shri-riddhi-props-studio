@@ -9,25 +9,25 @@
 ========================================================= */
 
 :root {
-  --ink: #1f1d1a;
-  --paper: #fffaf3;
-  --cream: #f5ecdf;
-  --white: #ffffff;
+  /* Strong, readable text */
+  --ink: #35231D;
+  --muted: #665047;
 
-  --coral: #ef765d;
-  --peach: #f6b39b;
-  --yellow: #f4d46a;
-  --lavender: #cfc7ef;
-  --sage: #b9d7c1;
-  --blue: #b8d9e9;
+  /* Background colours */
+  --paper: #FAF4EE;
+  --cream: #EBDDD0;
+  --white: #FFFFFF;
 
-  --muted: #716b64;
-  --line: rgba(31, 29, 26, 0.13);
+  /* Terracotta accents */
+  --coral: #B85F43;
+  --peach: #D9A58C;
+  --yellow: #E8C9A8;
+  --lavender: #DCCBC7;
+  --sage: #AEB49C;
+  --blue: #C7D5D5;
 
-  --shadow:
-    0 22px 70px rgba(45, 34, 25, 0.12);
-
-  --nav-height: 78px;
+  /* Borders */
+  --line: rgba(53, 35, 29, 0.18);
 }
 
 
@@ -108,7 +108,7 @@ video {
 
   padding: 0 5vw;
 
-  background: rgba(255, 250, 243, 0.96);
+  background: rgba(250, 244, 238, 0.97);
 
   border-bottom:
     1px solid var(--line);
@@ -4915,13 +4915,3 @@ video {
 
 
 
-/* Mobile gallery - single column */
-@media (max-width: 768px) {
-  .gallery-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .gallery-item {
-    width: 100%;
-  }
-}
