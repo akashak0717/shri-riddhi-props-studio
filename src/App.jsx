@@ -1,3 +1,4 @@
+
 import React from "react"
 import { supabase } from "./lib/supabase"
 
@@ -31,7 +32,8 @@ import Admin from "./components/Admin"
 import {
   useCategories,
   useEvents,
-  useEvent
+  useEvent,
+  useCategoryMedia
 } from "./hooks/useStudioData"
 
 import {
@@ -173,15 +175,11 @@ function Home() {
           >
 
             <span className="eyebrow">
-
               <Sparkles size={14} />
-
               PHOTOGRAPHY · FILMS · STORIES
-
             </span>
 
           </motion.div>
-
 
           <motion.h2
             initial={{
@@ -197,16 +195,12 @@ function Home() {
               delay: 0.08
             }}
           >
-
             Your moments.
             <br />
-
             <em>
               Beautifully remembered.
             </em>
-
           </motion.h2>
-
 
           <motion.p
             initial={{
@@ -222,11 +216,8 @@ function Home() {
               delay: 0.18
             }}
           >
-
             Wedding · Pre-wedding · Maternity · Kids · Portraits & Events
-
           </motion.p>
-
 
           <motion.div
             className="hero-actions"
@@ -248,40 +239,32 @@ function Home() {
               Explore our work
             </Button>
 
-
             <a
               className="text-link"
               href={whatsappUrl()}
               target="_blank"
               rel="noreferrer"
             >
-
               Book a conversation
-
               <ArrowRight size={16} />
-
             </a>
 
           </motion.div>
 
         </div>
 
-
         {/* HERO IMAGE */}
 
         <motion.div
           className="hero-visual"
-
           initial={{
             opacity: 0,
             scale: 0.97
           }}
-
           animate={{
             opacity: 1,
             scale: 1
           }}
-
           transition={{
             duration: 0.8,
             delay: 0.1
@@ -295,7 +278,9 @@ function Home() {
                 className="managed-home-image hero-managed-image"
                 role="img"
                 aria-label="Shri Riddhi Props Studio hero photograph"
-                style={{ backgroundImage: `url("${siteSettings.hero_image}")` }}
+                style={{
+                  backgroundImage: `url("${siteSettings.hero_image}")`
+                }}
               />
             ) : (
               <MediaPlaceholder
@@ -304,7 +289,6 @@ function Home() {
             )}
 
           </div>
-
 
           <div className="hero-badge">
 
@@ -321,7 +305,6 @@ function Home() {
             </small>
 
           </div>
-
 
           <div className="hero-caption">
 
@@ -348,15 +331,6 @@ function Home() {
           01 — WHAT WE CAPTURE
         </span>
 
-        {/* <p>
-
-          From intimate portraits to
-          full-scale celebrations, every
-          gallery is built around the people
-          and emotions that make your story unique.
-
-        </p> */}
-
       </section>
 
 
@@ -370,17 +344,14 @@ function Home() {
           text="A visual collection made for every chapter worth celebrating."
         />
 
-
         <div className="category-grid">
 
           {cats.map((category, index) => (
-
             <CategoryCard
               key={category.id}
               category={category}
               index={index}
             />
-
           ))}
 
         </div>
@@ -402,19 +373,16 @@ function Home() {
           }
         />
 
-
         {events.length > 0 ? (
 
           <div className="event-grid">
 
             {events.map((event, index) => (
-
               <EventCard
                 key={event.id}
                 event={event}
                 index={index}
               />
-
             ))}
 
           </div>
@@ -428,10 +396,8 @@ function Home() {
             />
 
             <p>
-
               Once you add events in Supabase,
               your latest work will appear here automatically.
-
             </p>
 
           </div>
@@ -439,41 +405,6 @@ function Home() {
         )}
 
       </section>
-
-
-      {/* STATEMENT */}
-
-      {/* <section className="statement">
-
-        <div className="statement-shape" />
-
-        <span className="eyebrow">
-          THE SRF APPROACH
-        </span>
-
-
-        <h2>
-
-          Not just how it looked.
-          <br />
-
-          <em>
-            How it felt.
-          </em>
-
-        </h2>
-
-
-        <p>
-
-          We keep things natural, expressive
-          and personal — so years from now,
-          your photographs still take you back
-          to the moment.
-
-        </p>
-
-      </section> */}
 
 
       {/* CTA */}
@@ -487,18 +418,14 @@ function Home() {
           </span>
 
           <h2>
-
             Let's create something
             <br />
-
             <em>
               you'll keep forever.
             </em>
-
           </h2>
 
         </div>
-
 
         <Button to="/contact">
           Start an enquiry
@@ -517,17 +444,13 @@ function Home() {
 
 function Portfolio() {
 
-  const { data: categories } =
-    useCategories()
-
-  const { data: events } =
-    useEvents()
+  const { data: categories } = useCategories()
+  const { data: events } = useEvents()
 
   const cats =
     categories.length > 0
       ? categories
       : demoCategories
-
 
   return (
     <Layout>
@@ -538,29 +461,21 @@ function Portfolio() {
           PORTFOLIO
         </span>
 
-
         <h1>
-
           Work with
           <br />
-
           <em>
             feeling.
           </em>
-
         </h1>
 
-
         <p>
-
           Explore our photography and films
           across weddings, portraits,
           maternity, kids and celebrations.
-
         </p>
 
       </section>
-
 
       <section className="section section-colorful">
 
@@ -569,23 +484,19 @@ function Portfolio() {
           title="Find your chapter."
         />
 
-
         <div className="category-grid">
 
           {cats.map((category, index) => (
-
             <CategoryCard
               key={category.id}
               category={category}
               index={index}
             />
-
           ))}
 
         </div>
 
       </section>
-
 
       <section className="section">
 
@@ -594,19 +505,16 @@ function Portfolio() {
           title="Real stories, real people."
         />
 
-
         {events.length > 0 ? (
 
           <div className="event-grid">
 
             {events.map((event, index) => (
-
               <EventCard
                 key={event.id}
                 event={event}
                 index={index}
               />
-
             ))}
 
           </div>
@@ -636,63 +544,14 @@ function Portfolio() {
 
 
 /* =====================================================
-   CATEGORY PAGE
+   CATEGORY PAGE - DIRECT IMAGE GALLERY
 ===================================================== */
-
 
 function CategoryPage() {
-  const { slug } = useParams()
-  const { data: events } = useEvents()
 
-  const filteredEvents = events.filter(
-    (event) => event.categories?.slug === slug
-  )
-
-  return (
-    <Layout>
-      <section className="section category-gallery-section">
-        {filteredEvents.length > 0 ? (
-          <div className="event-grid">
-            {filteredEvents.map((event, index) => (
-              <EventCard
-                key={event.id}
-                event={event}
-                index={index}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="empty-work">
-            <MediaPlaceholder label="Gallery coming soon" />
-            <p>
-              This category is ready for your next collection.
-            </p>
-          </div>
-        )}
-      </section>
-    </Layout>
-  )
-}
-
-
-
-/* =====================================================
-   EVENT PAGE
-===================================================== */
-
-
-/* =====================================================
-   EVENT PAGE
-===================================================== */
-
-function EventPage() {
   const { slug } = useParams()
 
-  const {
-    event,
-    media,
-    loading
-  } = useEvent(slug)
+  const { media, loading } = useCategoryMedia(slug)
 
   const [mediaOrientation, setMediaOrientation] =
     React.useState({})
@@ -703,12 +562,15 @@ function EventPage() {
   const [selectedMediaIndex, setSelectedMediaIndex] =
     React.useState(null)
 
-  /* DETECT IMAGE ORIENTATION */
+
+  /* DETECT IMAGE AND VIDEO ORIENTATION */
 
   React.useEffect(() => {
+
     let cancelled = false
 
     async function detectOrientations() {
+
       if (!media || media.length === 0) {
         setMediaOrientation({})
         setOrientationReady(true)
@@ -723,12 +585,15 @@ function EventPage() {
         media.map(
           (item) =>
             new Promise((resolve) => {
+
               if (item.type === "video") {
+
                 const video = document.createElement("video")
 
                 video.preload = "metadata"
 
                 video.onloadedmetadata = () => {
+
                   detected[item.id] =
                     video.videoWidth >= video.videoHeight
                       ? "horizontal"
@@ -743,12 +608,14 @@ function EventPage() {
                 }
 
                 video.src = item.file_url
+
                 return
               }
 
               const image = new Image()
 
               image.onload = () => {
+
                 detected[item.id] =
                   image.naturalWidth >= image.naturalHeight
                     ? "horizontal"
@@ -763,6 +630,7 @@ function EventPage() {
               }
 
               image.src = item.file_url
+
             })
         )
       )
@@ -778,7 +646,9 @@ function EventPage() {
     return () => {
       cancelled = true
     }
+
   }, [media])
+
 
   /* SEPARATE HORIZONTAL AND VERTICAL MEDIA */
 
@@ -792,9 +662,11 @@ function EventPage() {
       mediaOrientation[item.id] === "vertical"
   )
 
+
   /* OPEN IMAGE VIEWER */
 
   function openViewer(item) {
+
     const index = media.findIndex(
       (mediaItem) => mediaItem.id === item.id
     )
@@ -804,56 +676,80 @@ function EventPage() {
     }
   }
 
+
   function closeViewer() {
     setSelectedMediaIndex(null)
   }
 
+
   function showPrevious() {
-    if (selectedMediaIndex === null || media.length === 0) return
+
+    if (
+      selectedMediaIndex === null ||
+      media.length === 0
+    ) return
 
     setSelectedMediaIndex(
       (selectedMediaIndex - 1 + media.length) % media.length
     )
   }
 
+
   function showNext() {
-    if (selectedMediaIndex === null || media.length === 0) return
+
+    if (
+      selectedMediaIndex === null ||
+      media.length === 0
+    ) return
 
     setSelectedMediaIndex(
       (selectedMediaIndex + 1) % media.length
     )
   }
 
+
   /* KEYBOARD NAVIGATION */
 
   React.useEffect(() => {
+
     if (selectedMediaIndex === null) return
 
     function handleKeyDown(event) {
+
       if (event.key === "Escape") closeViewer()
+
       if (event.key === "ArrowLeft") showPrevious()
+
       if (event.key === "ArrowRight") showNext()
     }
 
     document.addEventListener("keydown", handleKeyDown)
 
     const previousOverflow = document.body.style.overflow
+
     document.body.style.overflow = "hidden"
 
     return () => {
+
       document.removeEventListener("keydown", handleKeyDown)
+
       document.body.style.overflow = previousOverflow
     }
+
   }, [selectedMediaIndex, media.length])
+
 
   /* RENDER GALLERY ITEM */
 
   function renderGalleryItem(item) {
+
     return (
       <motion.div
         key={item.id}
         className="gallery-item"
-        style={{ WebkitTouchCallout: "none" }}
+        style={{
+          WebkitTouchCallout: "none"
+        }}
         initial={{
           opacity: 0,
           y: 12
@@ -872,15 +768,22 @@ function EventPage() {
         tabIndex={0}
         onClick={() => openViewer(item)}
         onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
+
+          if (
+            event.key === "Enter" ||
+            event.key === " "
+          ) {
             event.preventDefault()
             openViewer(item)
           }
+
         }}
         onContextMenu={(event) => event.preventDefault()}
         aria-label="Open image in gallery viewer"
       >
+
         {item.type === "video" ? (
+
           <video
             src={item.file_url}
             playsInline
@@ -889,13 +792,14 @@ function EventPage() {
             draggable="false"
             onContextMenu={(event) => event.preventDefault()}
           />
+
         ) : (
+
           <div
             className="protected-gallery-image"
             role="img"
             aria-label={
               item.alt_text ||
-              event?.title ||
               "Shri Riddhi Props Studio"
             }
             style={{
@@ -903,72 +807,99 @@ function EventPage() {
             }}
             onContextMenu={(event) => event.preventDefault()}
           />
+
         )}
+
       </motion.div>
     )
   }
 
+
   /* LOADING */
 
   if (loading) {
+
     return (
       <Layout>
+
         <div className="loading-page">
           Loading gallery…
         </div>
+
       </Layout>
     )
   }
+
 
   const selectedMedia =
     selectedMediaIndex !== null
       ? media[selectedMediaIndex]
       : null
 
-  /* GALLERY PAGE - NO HEADING OR HERO */
+
+  /* CATEGORY GALLERY - NO EVENT CARDS OR HEADING */
 
   return (
     <Layout>
 
-      {/* PHOTOS AND VIDEOS DIRECTLY BELOW NAVBAR */}
-
       {media.length > 0 ? (
+
         <section className="gallery-groups">
 
           {orientationReady &&
             horizontalMedia.length > 0 && (
+
               <div className="gallery-grid gallery-horizontal-grid">
+
                 {horizontalMedia.map(renderGalleryItem)}
+
               </div>
+
             )}
 
           {orientationReady &&
             verticalMedia.length > 0 && (
+
               <div className="gallery-grid gallery-vertical-grid">
+
                 {verticalMedia.map(renderGalleryItem)}
+
               </div>
+
             )}
 
         </section>
+
       ) : (
+
         <section className="gallery-grid">
+
           <div className="empty-work gallery-empty">
+
             <MediaPlaceholder
               label="Photos and videos will appear here"
             />
+
             <p>
-              Upload media for this event from the admin dashboard.
+              Upload media for this category from the admin dashboard.
             </p>
+
           </div>
+
         </section>
+
       )}
+
 
       {/* FULL-SCREEN GALLERY VIEWER */}
 
       {selectedMedia && (
+
         <div
           className="gallery-lightbox"
-          style={{ WebkitTouchCallout: "none" }}
+          style={{
+            WebkitTouchCallout: "none"
+          }}
           role="dialog"
           aria-modal="true"
           aria-label="Photo gallery viewer"
@@ -985,6 +916,7 @@ function EventPage() {
             ×
           </button>
 
+
           <button
             type="button"
             className="gallery-lightbox-prev"
@@ -997,11 +929,14 @@ function EventPage() {
             ‹
           </button>
 
+
           <div
             className="gallery-lightbox-content"
             onClick={(event) => event.stopPropagation()}
           >
+
             {selectedMedia.type === "video" ? (
+
               <video
                 src={selectedMedia.file_url}
                 autoPlay
@@ -1013,13 +948,14 @@ function EventPage() {
                 draggable="false"
                 onContextMenu={(event) => event.preventDefault()}
               />
+
             ) : (
+
               <div
                 className="protected-lightbox-image"
                 role="img"
                 aria-label={
                   selectedMedia.alt_text ||
-                  event?.title ||
                   "Shri Riddhi Props Studio"
                 }
                 style={{
@@ -1027,8 +963,11 @@ function EventPage() {
                 }}
                 onContextMenu={(event) => event.preventDefault()}
               />
+
             )}
+
           </div>
+
 
           <button
             type="button"
@@ -1042,11 +981,13 @@ function EventPage() {
             ›
           </button>
 
+
           <div className="gallery-lightbox-count">
             {selectedMediaIndex + 1} / {media.length}
           </div>
 
         </div>
+
       )}
 
     </Layout>
@@ -1054,18 +995,479 @@ function EventPage() {
 }
 
 
+/* =====================================================
+   EVENT PAGE - INDIVIDUAL EVENT GALLERY
+===================================================== */
+
+function EventPage() {
+
+  const { slug } = useParams()
+
+  const {
+    event,
+    media,
+    loading
+  } = useEvent(slug)
+
+  const [mediaOrientation, setMediaOrientation] =
+    React.useState({})
+
+  const [orientationReady, setOrientationReady] =
+    React.useState(false)
+
+  const [selectedMediaIndex, setSelectedMediaIndex] =
+    React.useState(null)
+
+
+  /* DETECT IMAGE ORIENTATION */
+
+  React.useEffect(() => {
+
+    let cancelled = false
+
+    async function detectOrientations() {
+
+      if (!media || media.length === 0) {
+        setMediaOrientation({})
+        setOrientationReady(true)
+        return
+      }
+
+      setOrientationReady(false)
+
+      const detected = {}
+
+      await Promise.all(
+        media.map(
+          (item) =>
+            new Promise((resolve) => {
+
+              if (item.type === "video") {
+
+                const video = document.createElement("video")
+
+                video.preload = "metadata"
+
+                video.onloadedmetadata = () => {
+
+                  detected[item.id] =
+                    video.videoWidth >= video.videoHeight
+                      ? "horizontal"
+                      : "vertical"
+
+                  resolve()
+                }
+
+                video.onerror = () => {
+                  detected[item.id] = "horizontal"
+                  resolve()
+                }
+
+                video.src = item.file_url
+
+                return
+              }
+
+              const image = new Image()
+
+              image.onload = () => {
+
+                detected[item.id] =
+                  image.naturalWidth >= image.naturalHeight
+                    ? "horizontal"
+                    : "vertical"
+
+                resolve()
+              }
+
+              image.onerror = () => {
+                detected[item.id] = "horizontal"
+                resolve()
+              }
+
+              image.src = item.file_url
+
+            })
+        )
+      )
+
+      if (cancelled) return
+
+      setMediaOrientation(detected)
+      setOrientationReady(true)
+    }
+
+    detectOrientations()
+
+    return () => {
+      cancelled = true
+    }
+
+  }, [media])
+
+
+  /* SEPARATE HORIZONTAL AND VERTICAL MEDIA */
+
+  const horizontalMedia = media.filter(
+    (item) =>
+      mediaOrientation[item.id] !== "vertical"
+  )
+
+  const verticalMedia = media.filter(
+    (item) =>
+      mediaOrientation[item.id] === "vertical"
+  )
+
+
+  /* OPEN IMAGE VIEWER */
+
+  function openViewer(item) {
+
+    const index = media.findIndex(
+      (mediaItem) => mediaItem.id === item.id
+    )
+
+    if (index !== -1) {
+      setSelectedMediaIndex(index)
+    }
+  }
+
+
+  function closeViewer() {
+    setSelectedMediaIndex(null)
+  }
+
+
+  function showPrevious() {
+
+    if (
+      selectedMediaIndex === null ||
+      media.length === 0
+    ) return
+
+    setSelectedMediaIndex(
+      (selectedMediaIndex - 1 + media.length) % media.length
+    )
+  }
+
+
+  function showNext() {
+
+    if (
+      selectedMediaIndex === null ||
+      media.length === 0
+    ) return
+
+    setSelectedMediaIndex(
+      (selectedMediaIndex + 1) % media.length
+    )
+  }
+
+
+  /* KEYBOARD NAVIGATION */
+
+  React.useEffect(() => {
+
+    if (selectedMediaIndex === null) return
+
+    function handleKeyDown(event) {
+
+      if (event.key === "Escape") closeViewer()
+
+      if (event.key === "ArrowLeft") showPrevious()
+
+      if (event.key === "ArrowRight") showNext()
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+
+    const previousOverflow = document.body.style.overflow
+
+    document.body.style.overflow = "hidden"
+
+    return () => {
+
+      document.removeEventListener("keydown", handleKeyDown)
+
+      document.body.style.overflow = previousOverflow
+    }
+
+  }, [selectedMediaIndex, media.length])
+
+
+  /* RENDER GALLERY ITEM */
+
+  function renderGalleryItem(item) {
+
+    return (
+      <motion.div
+        key={item.id}
+        className="gallery-item"
+        style={{
+          WebkitTouchCallout: "none"
+        }}
+        initial={{
+          opacity: 0,
+          y: 12
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0
+        }}
+        viewport={{
+          once: true
+        }}
+        transition={{
+          duration: 0.35
+        }}
+        role="button"
+        tabIndex={0}
+        onClick={() => openViewer(item)}
+        onKeyDown={(event) => {
+
+          if (
+            event.key === "Enter" ||
+            event.key === " "
+          ) {
+            event.preventDefault()
+            openViewer(item)
+          }
+
+        }}
+        onContextMenu={(event) => event.preventDefault()}
+        aria-label="Open image in gallery viewer"
+      >
+
+        {item.type === "video" ? (
+
+          <video
+            src={item.file_url}
+            playsInline
+            muted
+            preload="metadata"
+            draggable="false"
+            onContextMenu={(event) => event.preventDefault()}
+          />
+
+        ) : (
+
+          <div
+            className="protected-gallery-image"
+            role="img"
+            aria-label={
+              item.alt_text ||
+              event?.title ||
+              "Shri Riddhi Props Studio"
+            }
+            style={{
+              backgroundImage: `url("${item.file_url}")`
+            }}
+            onContextMenu={(event) => event.preventDefault()}
+          />
+
+        )}
+
+      </motion.div>
+    )
+  }
+
+
+  /* LOADING */
+
+  if (loading) {
+
+    return (
+      <Layout>
+
+        <div className="loading-page">
+          Loading gallery…
+        </div>
+
+      </Layout>
+    )
+  }
+
+
+  const selectedMedia =
+    selectedMediaIndex !== null
+      ? media[selectedMediaIndex]
+      : null
+
+
+  /* GALLERY PAGE - NO HEADING OR HERO */
+
+  return (
+    <Layout>
+
+      {media.length > 0 ? (
+
+        <section className="gallery-groups">
+
+          {orientationReady &&
+            horizontalMedia.length > 0 && (
+
+              <div className="gallery-grid gallery-horizontal-grid">
+
+                {horizontalMedia.map(renderGalleryItem)}
+
+              </div>
+
+            )}
+
+          {orientationReady &&
+            verticalMedia.length > 0 && (
+
+              <div className="gallery-grid gallery-vertical-grid">
+
+                {verticalMedia.map(renderGalleryItem)}
+
+              </div>
+
+            )}
+
+        </section>
+
+      ) : (
+
+        <section className="gallery-grid">
+
+          <div className="empty-work gallery-empty">
+
+            <MediaPlaceholder
+              label="Photos and videos will appear here"
+            />
+
+            <p>
+              Upload media for this event from the admin dashboard.
+            </p>
+
+          </div>
+
+        </section>
+
+      )}
+
+
+      {/* FULL-SCREEN GALLERY VIEWER */}
+
+      {selectedMedia && (
+
+        <div
+          className="gallery-lightbox"
+          style={{
+            WebkitTouchCallout: "none"
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo gallery viewer"
+          onClick={closeViewer}
+          onContextMenu={(event) => event.preventDefault()}
+        >
+
+          <button
+            type="button"
+            className="gallery-lightbox-close"
+            onClick={closeViewer}
+            aria-label="Close gallery"
+          >
+            ×
+          </button>
+
+
+          <button
+            type="button"
+            className="gallery-lightbox-prev"
+            onClick={(event) => {
+              event.stopPropagation()
+              showPrevious()
+            }}
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
+
+
+          <div
+            className="gallery-lightbox-content"
+            onClick={(event) => event.stopPropagation()}
+          >
+
+            {selectedMedia.type === "video" ? (
+
+              <video
+                src={selectedMedia.file_url}
+                autoPlay
+                muted
+                playsInline
+                controls={false}
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                draggable="false"
+                onContextMenu={(event) => event.preventDefault()}
+              />
+
+            ) : (
+
+              <div
+                className="protected-lightbox-image"
+                role="img"
+                aria-label={
+                  selectedMedia.alt_text ||
+                  event?.title ||
+                  "Shri Riddhi Props Studio"
+                }
+                style={{
+                  backgroundImage: `url("${selectedMedia.file_url}")`
+                }}
+                onContextMenu={(event) => event.preventDefault()}
+              />
+
+            )}
+
+          </div>
+
+
+          <button
+            type="button"
+            className="gallery-lightbox-next"
+            onClick={(event) => {
+              event.stopPropagation()
+              showNext()
+            }}
+            aria-label="Next image"
+          >
+            ›
+          </button>
+
+
+          <div className="gallery-lightbox-count">
+            {selectedMediaIndex + 1} / {media.length}
+          </div>
+
+        </div>
+
+      )}
+
+    </Layout>
+  )
+}
+
 
 /* =====================================================
    ABOUT
 ===================================================== */
 
 function About() {
-  const [siteSettings, setSiteSettings] = React.useState(null)
+
+  const [siteSettings, setSiteSettings] =
+    React.useState(null)
 
   React.useEffect(() => {
+
     let cancelled = false
 
     async function loadSiteSettings() {
+
       if (!supabase) return
 
       const { data, error } = await supabase
@@ -1084,7 +1486,9 @@ function About() {
     return () => {
       cancelled = true
     }
+
   }, [])
+
 
   return (
     <Layout>
@@ -1095,26 +1499,19 @@ function About() {
           ABOUT SHRI RIDDHI PROPS STUDIO
         </span>
 
-
         <h1>
-
           People first.
           <br />
-
           <em>
             Always.
           </em>
-
         </h1>
 
-
         <p>
-
           We believe the best photographs
           aren't forced. They happen when
           people feel comfortable, present
           and completely themselves.
-
         </p>
 
       </section>
@@ -1128,16 +1525,23 @@ function About() {
             className={`about-card card-a ${siteSettings?.about_image_1 ? "about-card-with-image" : ""}`}
             style={
               siteSettings?.about_image_1
-                ? { backgroundImage: `url("${siteSettings.about_image_1}")` }
+                ? {
+                    backgroundImage: `url("${siteSettings.about_image_1}")`
+                  }
                 : undefined
             }
           >
-            {siteSettings?.about_image_1 && <span className="about-card-image-overlay" />}
+
+            {siteSettings?.about_image_1 && (
+              <span className="about-card-image-overlay" />
+            )}
+
             <span className="about-card-content">
               AUTHENTIC
               <br />
               <strong>EMOTION</strong>
             </span>
+
           </div>
 
 
@@ -1145,16 +1549,23 @@ function About() {
             className={`about-card card-b ${siteSettings?.about_image_2 ? "about-card-with-image" : ""}`}
             style={
               siteSettings?.about_image_2
-                ? { backgroundImage: `url("${siteSettings.about_image_2}")` }
+                ? {
+                    backgroundImage: `url("${siteSettings.about_image_2}")`
+                  }
                 : undefined
             }
           >
-            {siteSettings?.about_image_2 && <span className="about-card-image-overlay" />}
+
+            {siteSettings?.about_image_2 && (
+              <span className="about-card-image-overlay" />
+            )}
+
             <span className="about-card-content">
               COLOUR
               <br />
               <strong>& LIGHT</strong>
             </span>
+
           </div>
 
 
@@ -1162,16 +1573,23 @@ function About() {
             className={`about-card card-c ${siteSettings?.about_image_3 ? "about-card-with-image" : ""}`}
             style={
               siteSettings?.about_image_3
-                ? { backgroundImage: `url("${siteSettings.about_image_3}")` }
+                ? {
+                    backgroundImage: `url("${siteSettings.about_image_3}")`
+                  }
                 : undefined
             }
           >
-            {siteSettings?.about_image_3 && <span className="about-card-image-overlay" />}
+
+            {siteSettings?.about_image_3 && (
+              <span className="about-card-image-overlay" />
+            )}
+
             <span className="about-card-content">
               YOUR
               <br />
               <strong>STORY</strong>
             </span>
+
           </div>
 
         </div>
@@ -1183,55 +1601,36 @@ function About() {
             OUR PHILOSOPHY
           </span>
 
-
           <h2>
-
             Natural moments.
             <br />
-
             <em>
               Thoughtful frames.
             </em>
-
           </h2>
 
-
           <p>
-
             From a bride's quiet pause
             to a child's unstoppable energy,
             we look for the moments that
             feel like you — not a template.
-
           </p>
-
 
           <div className="check-list">
 
             <span>
-
               <CheckCircle2 />
-
               Candid and comfortable direction
-
             </span>
 
-
             <span>
-
               <CheckCircle2 />
-
               Rich colour and cinematic composition
-
             </span>
 
-
             <span>
-
               <CheckCircle2 />
-
               Photography and films under one studio
-
             </span>
 
           </div>
@@ -1262,37 +1661,27 @@ function Contact() {
             CONTACT
           </span>
 
-
           <h1>
-
             Let's make
             <br />
-
             <em>
               something lasting.
             </em>
-
           </h1>
 
-
           <p>
-
             Tell us what you're planning
             and we'll get back to you
             with the next steps.
-
           </p>
-
 
           <div className="contact-note">
 
             <Sparkles size={17} />
 
             <span>
-
               Wedding · Pre-Wedding ·
               Maternity · Kids · Portraits · Events
-
             </span>
 
           </div>
@@ -1313,7 +1702,6 @@ function Contact() {
             <MessageCircle />
 
             <div>
-
               <span>
                 WHATSAPP
               </span>
@@ -1321,7 +1709,6 @@ function Contact() {
               <strong>
                 Start a conversation
               </strong>
-
             </div>
 
             <ArrowUpRight />
@@ -1340,7 +1727,6 @@ function Contact() {
             <Instagram />
 
             <div>
-
               <span>
                 INSTAGRAM
               </span>
@@ -1348,7 +1734,6 @@ function Contact() {
               <strong>
                 @shri_riddhi_props_studio
               </strong>
-
             </div>
 
             <ArrowUpRight />
@@ -1359,16 +1744,12 @@ function Contact() {
           {/* PHONE */}
 
           <a
-            href={`tel:${studio.phone.replace(
-              /\s/g,
-              ""
-            )}`}
+            href={`tel:${studio.phone.replace(/\s/g, "")}`}
           >
 
             <Phone />
 
             <div>
-
               <span>
                 CALL
               </span>
@@ -1376,7 +1757,6 @@ function Contact() {
               <strong>
                 {studio.phone}
               </strong>
-
             </div>
 
             <ArrowUpRight />
@@ -1393,7 +1773,6 @@ function Contact() {
             <Mail />
 
             <div>
-
               <span>
                 EMAIL
               </span>
@@ -1401,7 +1780,6 @@ function Contact() {
               <strong>
                 {studio.email}
               </strong>
-
             </div>
 
             <ArrowUpRight />
@@ -1424,30 +1802,64 @@ function Contact() {
 function App() {
 
   React.useEffect(() => {
+
     const preventImageActions = (event) => {
+
       const target = event.target
 
-      if (target instanceof Element && target.closest("img, video")) {
+      if (
+        target instanceof Element &&
+        target.closest("img, video")
+      ) {
         event.preventDefault()
       }
     }
+
 
     const preventImageDrag = (event) => {
+
       const target = event.target
 
-      if (target instanceof Element && target.closest("img, video")) {
+      if (
+        target instanceof Element &&
+        target.closest("img, video")
+      ) {
         event.preventDefault()
       }
     }
 
-    document.addEventListener("contextmenu", preventImageActions, true)
-    document.addEventListener("dragstart", preventImageDrag, true)
+
+    document.addEventListener(
+      "contextmenu",
+      preventImageActions,
+      true
+    )
+
+    document.addEventListener(
+      "dragstart",
+      preventImageDrag,
+      true
+    )
+
 
     return () => {
-      document.removeEventListener("contextmenu", preventImageActions, true)
-      document.removeEventListener("dragstart", preventImageDrag, true)
+
+      document.removeEventListener(
+        "contextmenu",
+        preventImageActions,
+        true
+      )
+
+      document.removeEventListener(
+        "dragstart",
+        preventImageDrag,
+        true
+      )
+
     }
+
   }, [])
+
 
   return (
     <Routes>
